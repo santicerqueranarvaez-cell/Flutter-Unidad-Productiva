@@ -54,13 +54,15 @@ class InicioPage extends StatelessWidget {
             ),
             const SizedBox(height: 24),
             ElevatedButton.icon(
-              onPressed: () {
-                Navigator.push(
+              onPressed: () async {
+                await Navigator.push(
                   context,
                   MaterialPageRoute(
                     builder: (context) => const ProductosPage(),
                   ),
                 );
+                if (!context.mounted) return;
+                context.read<ProductoProvider>().cargarProductos();
               },
               icon: const Icon(Icons.inventory_2),
               label: const Text('Productos'),

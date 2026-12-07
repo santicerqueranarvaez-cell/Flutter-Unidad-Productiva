@@ -52,9 +52,7 @@ class DatabaseHelper {
     return db.insert('productos', p.toMap());
   }
 
-  static Future<List<Producto>> obtenerProductos({
-    String filtro = '',
-  }) async {
+  static Future<List<Producto>> obtenerProductos({String filtro = ''}) async {
     final Database db = await obtenerBaseDatos();
     final List<Map<String, dynamic>> registros = await db.query(
       'productos',
@@ -123,8 +121,7 @@ class DatabaseHelper {
     });
   }
 
-  static Future<List<Map<String, dynamic>>>
-      obtenerHistorialVentas() async {
+  static Future<List<Map<String, dynamic>>> obtenerHistorialVentas() async {
     final Database db = await obtenerBaseDatos();
     return db.rawQuery('''
       SELECT v.id, v.cantidad, v.total, v.medio_pago, v.fecha,

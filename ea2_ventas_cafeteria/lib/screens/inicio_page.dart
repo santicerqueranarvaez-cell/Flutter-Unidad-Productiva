@@ -85,9 +85,7 @@ class InicioPage extends StatelessWidget {
               onPressed: () {
                 Navigator.push(
                   context,
-                  MaterialPageRoute(
-                    builder: (context) => const VentasPage(),
-                  ),
+                  MaterialPageRoute(builder: (context) => const VentasPage()),
                 );
               },
               icon: const Icon(Icons.receipt_long),

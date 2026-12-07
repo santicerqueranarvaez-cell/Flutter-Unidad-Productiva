@@ -34,8 +34,8 @@ class _ProductosPageState extends State<ProductosPage> {
 
   void _recargar() {
     context.read<ProductoProvider>().cargarProductos(
-          filtro: _busquedaController.text.trim(),
-        );
+      filtro: _busquedaController.text.trim(),
+    );
   }
 
   Future<void> _abrirFormulario(Producto? producto) async {
@@ -50,9 +50,8 @@ class _ProductosPageState extends State<ProductosPage> {
 
     if (guardado == true) {
       _recargar();
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Producto guardado')),
-      );
+      ScaffoldMessenger.of(context)
+          .showSnackBar(const SnackBar(content: Text('Producto guardado')));
     }
   }
 
@@ -85,8 +84,9 @@ class _ProductosPageState extends State<ProductosPage> {
 
     if (confirmar != true) return;
 
-    final int totalVentas =
-        await DatabaseHelper.contarVentasProducto(producto.id!);
+    final int totalVentas = await DatabaseHelper.contarVentasProducto(
+      producto.id!,
+    );
 
     if (!mounted) return;
 
@@ -147,9 +147,8 @@ class _ProductosPageState extends State<ProductosPage> {
     if (!mounted) return;
 
     _recargar();
-    ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(content: Text('Producto eliminado')),
-    );
+    ScaffoldMessenger.of(context)
+        .showSnackBar(const SnackBar(content: Text('Producto eliminado')));
   }
 
   @override

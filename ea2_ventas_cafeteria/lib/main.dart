@@ -29,10 +29,7 @@ class MyApp extends StatelessWidget {
     return MaterialApp(
       title: 'Ventas – Cafetería',
       debugShowCheckedModeBanner: false,
-      theme: ThemeData(
-        useMaterial3: true,
-        colorSchemeSeed: Colors.brown,
-      ),
+      theme: ThemeData(useMaterial3: true, colorSchemeSeed: Colors.brown),
       home: const InicioPage(),
     );
   }

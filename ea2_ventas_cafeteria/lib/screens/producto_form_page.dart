@@ -26,13 +26,7 @@ class _ProductoFormPageState extends State<ProductoFormPage> {
     'Bebidas frías',
     'Snacks',
   ];
-  final List<String> _unidades = [
-    'unidad',
-    'kg',
-    'libra',
-    'litro',
-    'paquete',
-  ];
+  final List<String> _unidades = ['unidad', 'kg', 'libra', 'litro', 'paquete'];
 
   String? _categoria;
   String? _unidad;
@@ -87,15 +81,11 @@ class _ProductoFormPageState extends State<ProductoFormPage> {
       if (!mounted) return;
       if (e.isUniqueConstraintError()) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            content: Text('Ya existe un producto con ese nombre'),
-          ),
+          const SnackBar(content: Text('Ya existe un producto con ese nombre')),
         );
       } else {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            content: Text('No se pudo guardar el producto'),
-          ),
+          const SnackBar(content: Text('No se pudo guardar el producto')),
         );
       }
       return;
@@ -192,10 +182,7 @@ class _ProductoFormPageState extends State<ProductoFormPage> {
                   border: OutlineInputBorder(),
                 ),
                 items: _unidades.map((unidad) {
-                  return DropdownMenuItem(
-                    value: unidad,
-                    child: Text(unidad),
-                  );
+                  return DropdownMenuItem(value: unidad, child: Text(unidad));
                 }).toList(),
                 onChanged: (valor) {
                   setState(() {

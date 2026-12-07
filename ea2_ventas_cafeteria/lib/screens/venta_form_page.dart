@@ -85,26 +85,22 @@ class _VentaFormPageState extends State<VentaFormPage> {
     );
 
     final VentaProvider ventaProvider = context.read<VentaProvider>();
-    final ProductoProvider productoProvider =
-        context.read<ProductoProvider>();
+    final ProductoProvider productoProvider = context.read<ProductoProvider>();
 
     try {
       await ventaProvider.registrarVenta(venta, productoProvider);
     } catch (e) {
       if (!mounted) return;
       final String mensaje = e.toString().replaceFirst('Exception: ', '');
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(mensaje)),
-      );
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(mensaje)));
       return;
     }
 
     if (!mounted) return;
 
     ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: Text('Venta registrada: ${formatoPesos(venta.total)}'),
-      ),
+      SnackBar(content: Text('Venta registrada: ${formatoPesos(venta.total)}')),
     );
     Navigator.pop(context, true);
   }
@@ -204,10 +200,7 @@ class _VentaFormPageState extends State<VentaFormPage> {
                   border: OutlineInputBorder(),
                 ),
                 items: _mediosPago.map((medio) {
-                  return DropdownMenuItem(
-                    value: medio,
-                    child: Text(medio),
-                  );
+                  return DropdownMenuItem(value: medio, child: Text(medio));
                 }).toList(),
                 onChanged: (valor) {
                   setState(() {

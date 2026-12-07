@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-
+import 'screens/inicio_page.dart';
 import 'providers/producto_provider.dart';
 import 'providers/venta_provider.dart';
 
@@ -32,9 +32,7 @@ class MyApp extends StatelessWidget {
         useMaterial3: true,
         colorSchemeSeed: Colors.brown,
       ),
-      home: const Scaffold(
-        body: Center(child: Text('Ventas – Cafetería')),
-      ),
+      home: const InicioPage(),
     );
   }
 }
